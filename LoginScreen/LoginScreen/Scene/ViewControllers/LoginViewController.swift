@@ -125,12 +125,14 @@ extension LoginViewController {
   
   /// Our custom functions
   private func handleGoogleAuthentication() {
-      let configuration = GIDConfiguration(clientID: "350995020018-79bumcion7icu71tvev6qie3nos6bul3.apps.googleusercontent.com")
+      let clientID = "350995020018-79bumcion7icu71tvev6qie3nos6bul3.apps.googleusercontent.com"
+      GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
 
-      GIDSignIn.sharedInstance.signIn(with: configuration, presenting: self) { [unowned self] user, error in
+      GIDSignIn.sharedInstance.signIn(withPresenting: self) { [unowned self] signInResult, error in
           if error != nil {
               showPopup(isSuccess: false, type: .google)
-          } else if let user = user {
+          } else if let signInResult = signInResult {
+              let user = signInResult.user
               viewModel.login(username: user.profile?.name ?? "no name", password: "", type: .google)
           } else {
               showPopup(isSuccess: false, type: .google)
